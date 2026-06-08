@@ -24,6 +24,7 @@ This application provides a highly polished, minimalistic user interface equippe
 ## 👥 Group Members
 
 | Name |
+| :--- |
 | Syed Ali Imran |
 | Sibtain Ahmed |
 | Abdul Rafay |
