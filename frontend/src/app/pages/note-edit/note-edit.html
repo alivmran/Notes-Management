@@ -1,0 +1,30 @@
+<div class="page-header">
+  <h1>Edit Note</h1>
+</div>
+
+<div class="view-container" style="padding: 2rem;">
+  <form (ngSubmit)="onSubmit()" #noteForm="ngForm">
+    <div class="form-group" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+      <div style="flex-grow: 1;">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" [(ngModel)]="note.title" required placeholder="Enter note title...">
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem;">
+        <input type="checkbox" id="isPinned" name="isPinned" [(ngModel)]="note.isPinned" style="width: 1.25rem; height: 1.25rem;">
+        <label for="isPinned" style="margin: 0; font-weight: 500;">Pin Note</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="tags">Tags (comma separated)</label>
+      <input type="text" id="tags" name="tags" [(ngModel)]="tagsInput" placeholder="Work, Ideas, Important">
+    </div>
+    <div class="form-group">
+      <label for="content">Content</label>
+      <quill-editor [(ngModel)]="note.content" name="content" required [style]="{height: '300px'}"></quill-editor>
+    </div>
+    <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+      <a routerLink="/" class="btn btn-outline">Cancel</a>
+      <button type="submit" class="btn btn-primary" [disabled]="!noteForm.form.valid">Update Note</button>
+    </div>
+  </form>
+</div>
